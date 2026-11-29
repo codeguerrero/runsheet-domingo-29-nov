@@ -120,10 +120,10 @@ footer{color:var(--mute);font-size:14px;margin-top:20px}
 const S0={1:9*3600,2:11*3600};
 const items=[
 {s:'Ambiente',t:'Ambiente',sub:'Audiovisuales',d:900,k:'pre',
- ojo:'Últimos 2 min (a las :13): salón casi en blackout mientras stage arma la mesa del juego.',
- ck:['Luces de salón encendidas','Últimos 2 min: salón casi en blackout','Stage arma la mesa y los elementos del juego','Rose y los 2 participantes listos a la orilla','Video intro del juego en cola'],
- n:{Tarima:'Vacía. En los últimos 2 min, stage monta la mesa del juego en la penumbra: 2 bowls de vidrio, agua, harina y paños.',Audio:'Audio del ambiente de fondo. Mic de mano de Rose con pila nueva, probado y en mute.',Pantallas:'Video ambiente en loop. Video intro del juego en cola.',Luces:'Salón encendido. En los últimos 2 min baja a casi blackout para el montaje.'},
- cues:[[780,'Casi blackout · stage arma la mesa del juego'],[840,'Rose y participantes a la orilla'],[870,'Standby: video intro del juego']],
+ ojo:'La mesa del juego está en tarima desde que arranca el ambiente. Últimos 2 min (a las :13): salón casi en blackout.',
+ ck:['Mesa del juego en tarima desde el inicio (2 bowls, agua, harina, paños)','Luces de salón encendidas','Últimos 2 min: salón casi en blackout','Rose y los 2 participantes listos a la orilla','Video intro del juego en cola'],
+ n:{Tarima:'Mesa del juego en tarima desde el inicio del ambiente: 2 bowls de vidrio, agua, harina y paños. Nadie del equipo en tarima.',Audio:'Audio del ambiente de fondo. Mic de mano de Rose con pila nueva, probado y en mute.',Pantallas:'Video ambiente en loop. Video intro del juego en cola.',Luces:'Salón encendido. En los últimos 2 min baja a casi blackout.'},
+ cues:[[780,'Casi blackout en el salón'],[840,'Rose y participantes a la orilla'],[870,'Standby: video intro del juego']],
  tr:'Termina el ambiente → play al video intro del juego, todavía en penumbra. Rose sube a tarima en oscuro durante el video.'},
 {s:'Opener',t:'Juego: ¿Quién va primero?',sub:'Arepas en tarima · Host: Rose',d:300,
  ojo:'Rose tiene que estar en tarima antes de que termine el video intro: cuando se encienden las luces, ella ya está presentando. Música de fondo durante todo el juego.',
@@ -183,11 +183,11 @@ const items=[
  tr:'Termina el Recap → empieza el reset.',tr2:'Fin del día: apagado y guardado de equipos.'},
 {s:'Post servicio',t:'Tiempo entre servicio',sub:'Reset para el 2º servicio',d:1500,k:'post',only:1,
  ojo:'Ambiente del 2º servicio a las 11:00 en punto. Usa la lista "Reset entre servicios".',
- n:{Tarima:'Tarima despejada. Mesa del juego lista detrás (no en tarima), limpia y con harina y agua nuevas.',Audio:'Pilas revisadas. Música de entre servicio.',Pantallas:'Todo de vuelta al inicio (y la música del juego en cola): ambiente, video intro del juego, letras, imágenes, láminas.',Luces:'Salón encendido para el ambiente de las 11:00.'},
+ n:{Tarima:'Mesa del juego de vuelta en tarima antes de las 11:00, limpia y con harina y agua nuevas.',Audio:'Pilas revisadas. Música de entre servicio.',Pantallas:'Todo de vuelta al inicio (y la música del juego en cola): ambiente, video intro del juego, letras, imágenes, láminas.',Luces:'Salón encendido para el ambiente de las 11:00.'},
  tr:'11:00 → Ambiente del 2º servicio.'}
 ];
-const ck={ck1:['Mesa del juego lista detrás: 2 bowls de vidrio, agua, harina y paños (se arma en los últimos 2 min del ambiente)','2 participantes del juego confirmados','Detalles de primera vez en manos de los ujieres','Pilas nuevas: mics de Rose, Alfredo y José','Orden de entrada de la banda claro con stage: batería, bajo, guitarra, teclado, cantantes','Letras en orden: Constante Amor (C), Gratitude (B), Incontrolable (C)','Imágenes: bienvenida, juego, Donativos, Próxima serie, Noche de adoración','Videos en cola: Ambiente, intro del juego, Versintro, Recap','Música de fondo del juego en cola','Láminas del mensaje: se ven bien y sin errores ortográficos','Anfitriones de donativos confirmados','Atril, agua y Biblia de José listos detrás','Forma acordada de dar las señales de tiempo a José'],
-ck2:['Mesa del juego detrás: bowls limpios, agua y harina nuevas','Limpiar la harina de la tarima','Reponer detalles de primera vez','Revisar pilas de todos los mics','Videos, letras, imágenes y láminas de vuelta al inicio','Luces de salón encendidas para el ambiente de las 11:00','Debrief de 2 min: qué ajustar para el 2º servicio']};
+const ck={ck1:['Mesa del juego montada en tarima antes de las 9:00: 2 bowls de vidrio, agua, harina y paños','2 participantes del juego confirmados','Detalles de primera vez en manos de los ujieres','Pilas nuevas: mics de Rose, Alfredo y José','Orden de entrada de la banda claro con stage: batería, bajo, guitarra, teclado, cantantes','Letras en orden: Constante Amor (C), Gratitude (B), Incontrolable (C)','Imágenes: bienvenida, juego, Donativos, Próxima serie, Noche de adoración','Videos en cola: Ambiente, intro del juego, Versintro, Recap','Música de fondo del juego en cola','Láminas del mensaje: se ven bien y sin errores ortográficos','Anfitriones de donativos confirmados','Atril, agua y Biblia de José listos detrás','Forma acordada de dar las señales de tiempo a José'],
+ck2:['Mesa del juego de vuelta en tarima antes de las 11:00: bowls limpios, agua y harina nuevas','Limpiar la harina de la tarima','Reponer detalles de primera vez','Revisar pilas de todos los mics','Videos, letras, imágenes y láminas de vuelta al inicio','Luces de salón encendidas para el ambiente de las 11:00','Debrief de 2 min: qué ajustar para el 2º servicio']};
 const ls={get(k,d){try{const v=localStorage.getItem('rs29-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rs29-'+k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
