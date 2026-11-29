@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run sheet domingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: show-caller calm, terse, nothing decorative
+IDEA: a stage manager's cue sheet with an on-air tally light
+PICTURE: the live "Ahora" panel (big countdown + progress), then hanging-time cue list
+COLOUR+TYPE: near-black stage, white ink, tally red accent; Barlow Condensed for times, Barlow body
+LAYOUT: one phone column, sticky live panel, expandable notes per cue */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0d);--card:light-dark(#fff,#17171a);--line:light-dark(#dcd8d0,#2a2a2e);--ink:light-dark(#141414,#f2f1ee);--mute:light-dark(#69655e,#9b988f);--red:light-dark(#cf281d,#ff4b3e);--redbg:light-dark(#fce8e6,#341210);--ok:light-dark(#1d7543,#4cc27e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 60px}
+.c{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 8px}
+header h1{margin:0;font-size:22px;line-height:1.1}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+#clock{font-size:34px;line-height:1;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 16px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#live{position:sticky;top:6px;z-index:5;padding-bottom:12px!important;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:0 8px 24px -12px #0006}
+.tally{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}
+#live.on .dot{background:var(--red);box-shadow:0 0 0 4px var(--redbg);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.4}}
+.lrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px}
+#lt{margin:0;font-size:24px;line-height:1.1}
+#ls{margin:2px 0 0;color:var(--mute);font-size:14px}
+#cd{font-size:clamp(44px,13vw,60px);line-height:.9;white-space:nowrap}
+#live.warn #cd{color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width 1s linear}
+#nx,#cue{margin:0;font-size:15px}
+#cue{color:var(--red);font-weight:600}
+#cue:empty,#pend:empty{display:none}
+#pend{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.ick{margin-top:10px;border-top:1px solid var(--line)}
+.ick label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+.ick input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ok)}
+.ick input:checked+span{color:var(--mute);text-decoration:line-through}
+.rst{min-height:44px;margin-top:12px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.delay{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.delay b{color:var(--ink);min-width:52px}
+.delay button{min-height:36px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.alb{width:100%;min-height:44px;margin-top:10px;border:1px solid var(--red);border-radius:10px;background:transparent;color:var(--red);font:600 16px Barlow,sans-serif;cursor:pointer}
+.alb[aria-pressed=true]{background:var(--red);color:#fff}
+.hint{margin:6px 0 0;font-size:13px;color:var(--mute)}
+#flash{position:fixed;inset:0;background:var(--red);opacity:0;pointer-events:none;z-index:9}
+#flash.go{animation:fl 1.2s ease-out}
+@keyframes fl{0%,30%{opacity:.55}100%{opacity:0}}
+.ctrl{margin:-6px 0 16px}
+.ctrl .delay{margin-top:0}
+h2{font-size:15px;color:var(--mute);font-weight:600;margin:22px 0 8px}
+details.ck{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.ck>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:600;cursor:pointer;list-style:none}
+details.ck>summary::after{content:"+";font-size:22px;color:var(--mute)}
+details.ck[open]>summary::after{content:"–"}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ok)}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.cnt{color:var(--mute);font-weight:500;font-size:14px;margin-inline-start:auto;margin-inline-end:10px}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;scroll-margin-top:270px}
+.it.pre,.it.post{background:transparent;border-style:dashed}
+.it.now{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.it.done{opacity:.5}
+.tm{font-size:24px;line-height:1;white-space:nowrap}
+.tm small{font-size:15px;color:var(--mute)}
+.tm span{display:block;margin-top:6px;font:500 14px Barlow,sans-serif;color:var(--mute)}
+.sec{margin:0;font-size:13px;color:var(--mute)}
+.it h3{margin:0;font-size:22px;line-height:1.15}
+.key{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;font:700 15px Barlow,sans-serif;vertical-align:3px;margin-inline-start:6px}
+.sub{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ojo{margin:10px 0 0;padding:8px 10px;background:var(--redbg);border-radius:8px;font-size:15px}
+.ojo b{color:var(--red)}
+.it details summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.it details summary::marker{color:var(--mute)}
+dl{margin:0;display:grid;gap:8px}
+dl div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;font-size:15px}
+dt{color:var(--mute);font-weight:600}
+dd{margin:0}
+.cues{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.cues li{padding:4px 0;border-top:1px dashed var(--line)}
+.cues b{font-family:"Barlow Condensed",sans-serif;margin-inline-end:6px}
+textarea{width:100%;margin-top:10px;min-height:60px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif;padding:8px}
+.tr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 14px;font-size:15px;color:var(--mute)}
+.tr span{text-align:center;font-size:18px;color:var(--red)}
+.tr b{color:var(--ink);font-weight:600}
+footer{color:var(--mute);font-size:14px;margin-top:20px}
+@media(max-width:380px){.it,.tr{grid-template-columns:60px minmax(0,1fr);gap:10px}.tm{font-size:21px}dl div{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){#live.on .dot{animation:none}.bar i{transition:none}}
+</style></head><body>
+<div class="wrap">
+<header><div><h1>Run sheet · Domingo 29 nov</h1><p>Productor · dos servicios</p></div><div id="clock" class="c">--:--</div></header>
+<div class="seg" role="group" aria-label="Servicio"><button id="b1" aria-pressed="true">Servicio 1 · 9:00</button><button id="b2" aria-pressed="false">Servicio 2 · 11:00</button></div>
+<section id="live" aria-live="polite">
+<div class="tally"><span class="dot"></span><span id="lst">Ahora</span></div>
+<div class="lrow"><div><p id="lt" class="c">—</p><p id="ls"></p></div><div id="cd" class="c">--:--</div></div>
+<div class="bar"><i id="pb"></i></div>
+<p id="nx"></p><p id="cue"></p><p id="pend"></p>
+</section>
+<div class="ctrl"><div class="delay">Retraso <b id="dl" class="c">+0:00</b><button id="dm" aria-label="Restar 30 segundos">−30s</button><button id="dp" aria-label="Sumar 30 segundos">+30s</button><button id="d0">0</button></div>
+<button id="al" class="alb" aria-pressed="false">Activar alertas</button>
+<p class="hint">Suena y vibra en cada cambio de momento, 30 s antes de cada cambio y en las señales (p. ej. a José). Deja esta página abierta y la pantalla encendida.</p>
+</div>
+<div id="flash" aria-hidden="true"></div>
+<details class="ck" id="ck1"><summary>Antes del ambiente (8:30–9:00)<span class="cnt"></span></summary></details>
+<h2>Orden del servicio</h2>
+<div id="list"></div>
+<details class="ck" id="ck2"><summary>Reset entre servicios<span class="cnt"></span></summary></details>
+<footer>Notas de producción sugeridas a partir del plan; ajústalas con tu equipo. La "Transición" de 1:30 que en el plan aparece al final la ubiqué justo después del mensaje como cierre, porque cuenta dentro del total de 70:20. Las casillas, el retraso y tus notas se guardan solo en este teléfono.<br><button id="rst" class="rst">Borrar todas las casillas</button></footer>
+</div>
+<script>
+{
+const S0={1:9*3600,2:11*3600};
+const items=[
+{s:'Ambiente',t:'Ambiente',sub:'Audiovisuales',d:900,k:'pre',
+ ojo:'Últimos 2 min (a las :13): salón casi en blackout mientras stage arma la mesa del juego.',
+ ck:['Luces de salón encendidas','Últimos 2 min: salón casi en blackout','Stage arma la mesa y los elementos del juego','Rose y los 2 participantes listos a la orilla','Video intro del juego en cola'],
+ n:{Tarima:'Vacía. En los últimos 2 min, stage monta la mesa del juego en la penumbra: 2 bowls de vidrio, agua, harina y paños.',Audio:'Audio del ambiente de fondo. Mic de mano de Rose con pila nueva, probado y en mute.',Pantallas:'Video ambiente en loop. Video intro del juego en cola.',Luces:'Salón encendido. En los últimos 2 min baja a casi blackout para el montaje.'},
+ cues:[[780,'Casi blackout · stage arma la mesa del juego'],[840,'Rose y participantes a la orilla'],[870,'Standby: video intro del juego']],
+ tr:'Termina el ambiente → play al video intro del juego, todavía en penumbra. Rose sube a tarima en oscuro durante el video.'},
+{s:'Opener',t:'Juego: ¿Quién va primero?',sub:'Arepas en tarima · Host: Rose',d:300,
+ ojo:'Rose tiene que estar en tarima antes de que termine el video intro: cuando se encienden las luces, ella ya está presentando. Música de fondo durante todo el juego.',
+ ck:['Play al video intro del juego','Rose en tarima durante el video','Termina el video → luces arriba','Mic de Rose abierto','Música de fondo del juego arriba','Bajar la música cuando Rose hable','Música fuera al cerrar el juego'],
+ n:{Tarima:'Rose + 2 participantes ya escogidos, cada uno con su bowl. El público elige la arepa más bonita con aplausos.',Audio:'Audio del video intro arriba. Al terminar, mic de Rose abierto y entra la música de fondo del juego: animada, durante todo el juego. Baja cuando Rose habla, sube mientras preparan las arepas. Al anunciar ganador, sale con un fade para dar paso a la bienvenida.',Pantallas:'1) Video intro del juego. 2) Gráfico del juego; si hay cámara, plano cerrado a los bowls.',Luces:'Penumbra durante el video. Al terminar, se encienden tarima y salón.'},
+ cues:[[240,'Señal a Rose: 1 min para cerrar']],
+ tr:'Rose anuncia ganador → bajan los participantes → Rose sigue directo con la bienvenida. No hay cambio de host.'},
+{s:'Bienvenida',t:'Rose',sub:'Detalle primera vez · Acción de gracias',d:90,
+ ojo:'Mientras Rose habla: stage saca la mesa y la banda entra en orden: batería → bajo → guitarra → teclado → cantantes.',
+ ck:['Stage saca la mesa con los elementos','Entra baterista','Entra bajo','Entra guitarrista','Entra tecladista','Entran cantantes','Detalles de primera vez con los ujieres'],
+ n:{Tarima:'Rose al frente. Stage saca la mesa por el lateral sin cruzar frente a ella. La banda entra en orden y se ubica en silencio.',Audio:'Mic de Rose. En la oración entra pad/teclado suave apenas el tecladista esté ubicado. Mics de voces e in-ears listos.',Pantallas:'Gráfico de bienvenida / "¿Primera vez?". En la oración, fondo limpio.',Luces:'Foco en Rose; el fondo de la tarima en penumbra para disimular la salida de la mesa y la entrada de la banda.'},
+ cues:[[10,'Stage: sacar mesa · banda entra en orden']],
+ tr:'"Amén" de Rose → count-in → Constante Amor. Mic de Rose a mute cuando baja.'},
+{s:'Banda',t:'Constante Amor',key:'C',sub:'Miguel',d:218,
+ ojo:'Primera letra en pantalla desde el primer acorde.',
+ ck:['Letras de Constante Amor en pantalla','Mic de Rose en mute'],
+ n:{Tarima:'Banda completa, Miguel dirige.',Audio:'Voz de Miguel arriba; revisa el balance en las primeras frases.',Pantallas:'Letras de Constante Amor, fondo de alabanza.',Luces:'Look de alabanza, sala baja. Más intensidad en los coros.'},
+ tr:'Constante Amor (C) → Gratitude (B): cambia la tonalidad. El pad hace el puente; letras de Gratitude listas.'},
+{s:'Banda',t:'Gratitude',key:'B',sub:'Miguel',d:281,
+ ojo:'Crece hacia el final: acompaña con luces y no cortes el cierre.',
+ ck:['Letras de Gratitude en pantalla','Mic de Jaimar listo'],
+ n:{Tarima:'Miguel dirige. Jaimar ubicado para lo que sigue.',Audio:'Acompaña el crecimiento. Prepara el mic de Jaimar.',Pantallas:'Letras de Gratitude.',Luces:'Construir con la canción; pico de intensidad al final.'},
+ tr:'Termina Gratitude → el pad sigue → Transición. Miguel le pasa el liderazgo a Jaimar.'},
+{s:'Banda',t:'Transición',sub:'Momento de adoración',d:90,
+ ojo:'El pad nunca se corta: nada de silencio.',
+ n:{Tarima:'Cambio de líder: Miguel → Jaimar.',Audio:'Pad continuo. Baja la voz de Miguel, sube la de Jaimar.',Pantallas:'Fondo de alabanza sin letra.',Luces:'Look íntimo, más bajo.'},
+ tr:'Jaimar arranca Incontrolable desde el pad. Letras listas.'},
+{s:'Banda',t:'Incontrolable (Reckless Love)',key:'C',sub:'Jaimar',d:331,
+ ojo:'En el último minuto, avisa a Alfredo y a los anfitriones que se ubiquen.',
+ ck:['Letras de Incontrolable en pantalla','Alfredo a la orilla','Anfitriones listos para recoger','Imagen Donativos en cola'],
+ n:{Tarima:'Jaimar dirige. Alfredo esperando al lado.',Audio:'Voz de Jaimar arriba. Mic de Alfredo con pila, probado, en mute.',Pantallas:'Letras de Incontrolable. Imagen de Donativos en cola.',Luces:'Look de adoración; con el final, prepara el salón para encender.'},
+ cues:[[271,'Avisar a Alfredo y anfitriones: 1 min']],
+ tr:'Banda baja a pad suave → entra Alfredo sin esperar aplauso → mic abierto → luces de salón encendidas.'},
+{s:'Dar',t:'Alfredo',sub:'Dar · Próxima serie · Noche de adoración',d:300,
+ ojo:'Salón encendido al arrancar; apaga las luces poco a poco a medida que avanzan los anfitriones recogiendo los donativos.',
+ ck:['Luces de salón encendidas','Imagen: Donativos','Apagado progresivo con los anfitriones','Imagen: Próxima serie','Imagen: Noche de adoración','Versintro en cola'],
+ n:{Tarima:'Alfredo. La banda sale discretamente. Anfitriones recogen los donativos por el salón.',Audio:'Mic de Alfredo. Pad suave debajo, baja en los anuncios.',Pantallas:'1) Donativos. 2) Próxima serie. 3) Noche de adoración. Cambia según lo que diga Alfredo. Versintro en cola.',Luces:'Salón encendido al inicio. Baja por pasos siguiendo a los anfitriones, hasta quedar listo para el blackout del Versintro.'},
+ cues:[[240,'Standby Versintro · José a la orilla']],
+ tr:'Alfredo cierra → blackout → play al Versintro. Atril y agua de José se ubican en oscuro durante el video.'},
+{s:'Versintro',t:'Versintro',sub:'Video intro de la serie / versículo',d:120,
+ ojo:'Blackout total. Confirma el nivel de audio del video en la consola antes del play.',
+ ck:['Blackout de luces','Play al Versintro','Atril, agua y Biblia de José en su lugar','Primera lámina del mensaje en cola'],
+ n:{Tarima:'Vacía. Atril, agua y Biblia de José en su lugar, en oscuro.',Audio:'Audio del video al nivel correcto. Mic de José encendido y en mute.',Pantallas:'Video en full. Primera lámina del mensaje en cola. Monitor de confianza con las notas de José.',Luces:'Blackout total durante el video. Al final, foco en José.'},
+ tr:'Último cuadro del video → luz en José → mic abierto. José empieza sin pausa.'},
+{s:'Mensaje',t:'José',sub:'Mensaje',d:2400,
+ ojo:'Láminas revisadas antes del servicio: que se vean bien y sin errores ortográficos. Señales a José a los 10 y a los 2 min del final.',
+ ck:['Láminas revisadas: se ven bien','Láminas revisadas: sin errores ortográficos','Señal a José: 10 min','Señal a José: 2 min','Teclado listo para la oración'],
+ n:{Tarima:'José solo.',Audio:'Mic de José. Teclado sube suave en los últimos 2 min para la oración.',Pantallas:'Láminas al ritmo de José; atento a las citas bíblicas. Si ves un error en vivo, corrígelo en la lámina siguiente, no en la que está al aire.',Luces:'Foco en José, sala media-baja. Bajar un poco en la oración.'},
+ cues:[[1800,'Señal a José: quedan 10 min'],[2280,'Señal a José: quedan 2 min · teclado listo']],
+ tr:'José termina → pasa directo a la oración y despedida.'},
+{s:'Cierre',t:'Transición de cierre',sub:'Oración final / despedida',d:90,
+ ojo:'Recap en cola: entra en cuanto se diga "amén".',
+ n:{Tarima:'José o quien despida.',Audio:'Teclado suave. Con el "amén", entra el audio del Recap.',Pantallas:'Gráfico de despedida. Recap en cola.',Luces:'Al terminar, salón sube al 100%.'},
+ tr:'Despedida → Recap.'},
+{s:'Recordemos',t:'Recap',sub:'Video ambiente de cierre',d:300,k:'post',
+ n:{Tarima:'Vacía; la gente sale.',Audio:'Audio del Recap a volumen de salida.',Pantallas:'Recap en loop.',Luces:'Salón al 100%, tarima suave.'},
+ tr:'Termina el Recap → empieza el reset.',tr2:'Fin del día: apagado y guardado de equipos.'},
+{s:'Post servicio',t:'Tiempo entre servicio',sub:'Reset para el 2º servicio',d:1500,k:'post',only:1,
+ ojo:'Ambiente del 2º servicio a las 11:00 en punto. Usa la lista "Reset entre servicios".',
+ n:{Tarima:'Tarima despejada. Mesa del juego lista detrás (no en tarima), limpia y con harina y agua nuevas.',Audio:'Pilas revisadas. Música de entre servicio.',Pantallas:'Todo de vuelta al inicio (y la música del juego en cola): ambiente, video intro del juego, letras, imágenes, láminas.',Luces:'Salón encendido para el ambiente de las 11:00.'},
+ tr:'11:00 → Ambiente del 2º servicio.'}
+];
+const ck={ck1:['Mesa del juego lista detrás: 2 bowls de vidrio, agua, harina y paños (se arma en los últimos 2 min del ambiente)','2 participantes del juego confirmados','Detalles de primera vez en manos de los ujieres','Pilas nuevas: mics de Rose, Alfredo y José','Orden de entrada de la banda claro con stage: batería, bajo, guitarra, teclado, cantantes','Letras en orden: Constante Amor (C), Gratitude (B), Incontrolable (C)','Imágenes: bienvenida, juego, Donativos, Próxima serie, Noche de adoración','Videos en cola: Ambiente, intro del juego, Versintro, Recap','Música de fondo del juego en cola','Láminas del mensaje: se ven bien y sin errores ortográficos','Anfitriones de donativos confirmados','Atril, agua y Biblia de José listos detrás','Forma acordada de dar las señales de tiempo a José'],
+ck2:['Mesa del juego detrás: bowls limpios, agua y harina nuevas','Limpiar la harina de la tarima','Reponer detalles de primera vez','Revisar pilas de todos los mics','Videos, letras, imágenes y láminas de vuelta al inicio','Luces de salón encendidas para el ambiente de las 11:00','Debrief de 2 min: qué ajustar para el 2º servicio']};
+const ls={get(k,d){try{const v=localStorage.getItem('rs29-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rs29-'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const clk=t=>{t=Math.round(t);const h=Math.floor(t/3600)%24,m=Math.floor(t%3600/60),s=t%60;return `${h}:${p2(m)}`+(s?`<small>:${p2(s)}</small>`:'')};
+const clkT=t=>clk(t).replace(/<\/?small>/g,'');
+const dur=t=>{t=Math.max(0,Math.ceil(t));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}:${p2(m)}:${p2(s)}`:`${m}:${p2(s)}`};
+let svc=1,manual=false,sched=[],cur=-2;
+const nowS=()=>{const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000};
+function build(){
+ const off=ls.get('off'+svc,0);let t=S0[svc]+off;
+ sched=items.filter(x=>!(x.only&&svc===2)).map(x=>{const o={...x,st:t,en:t+x.d};t+=x.d;return o});
+ const sign=off<0?'−':'+';$('dl').textContent=sign+dur(Math.abs(off));
+ $('b1').setAttribute('aria-pressed',svc===1);$('b2').setAttribute('aria-pressed',svc===2);
+ $('list').innerHTML=sched.map((x,i)=>{
+  const last=i===sched.length-1, tr=(svc===2&&last&&x.tr2)?x.tr2:x.tr;
+  return `<article class="it ${x.k||''}" id="it${i}"><div class="tm c">${clk(x.st)}<span>${dur(x.d)}</span></div><div>
+<p class="sec">${esc(x.s)}${x.k?' · fuera del tiempo del servicio':''}</p><h3 class="c">${esc(x.t)}${x.key?`<b class="key" title="Tonalidad">${x.key}</b>`:''}</h3><p class="sub">${esc(x.sub)}</p>
+${x.ojo?`<p class="ojo"><b>Ojo:</b> ${esc(x.ojo)}</p>`:''}
+${x.ck?`<div class="ick">${x.ck.map((c,j)=>`<label><input type="checkbox" data-ik="${svc}|${esc(x.t)}|${j}"><span>${esc(c)}</span></label>`).join('')}</div>`:''}
+<details><summary>Notas de producción</summary><dl>${Object.entries(x.n).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+${x.cues?`<ul class="cues">${x.cues.map(c=>`<li><b>${clkT(x.st+c[0])}</b>${esc(c[1])}</li>`).join('')}</ul>`:''}
+<textarea data-n="${i}" placeholder="Mi nota para este momento…" aria-label="Mi nota"></textarea></details></div></article>
+${tr?`<div class="tr"><span aria-hidden="true">↓</span><div><b>Transición:</b> ${esc(tr)}</div></div>`:''}`}).join('');
+ document.querySelectorAll('textarea[data-n]').forEach(a=>{const key='note-'+sched[a.dataset.n].t;a.value=ls.get(key,'');a.addEventListener('input',()=>ls.set(key,a.value))});
+ const ik=ls.get('ick',{});
+ document.querySelectorAll('input[data-ik]').forEach(c=>{c.checked=!!ik[c.dataset.ik];c.addEventListener('change',()=>{const o=ls.get('ick',{});o[c.dataset.ik]=c.checked;ls.set('ick',o);cur=-3})});
+ cur=-2;tick();
+}
+function tick(){
+ const n=nowS();$('clock').textContent=new Date().toTimeString().slice(0,5).replace(/^0/,'');
+ if(!manual){const want=n>=S0[2]-600?2:1;if(want!==svc){svc=want;build();return}}
+ let i=sched.findIndex(x=>n>=x.st&&n<x.en);
+ alerts(n,i);
+ const live=$('live');
+ if(i<0){
+  const first=sched[0],lastE=sched[sched.length-1].en;
+  live.classList.remove('on','warn');$('pb').style.width='0';$('cue').textContent='';$('pend').textContent='';
+  if(n<first.st){$('lst').textContent='En espera';$('lt').textContent='Empieza: '+first.t;$('ls').textContent='A las '+clkT(first.st);$('cd').textContent=dur(first.st-n);$('nx').textContent='Revisa la lista "Antes del ambiente".'}
+  else{$('lst').textContent='Terminado';$('lt').textContent=svc===1?'Servicio 1 terminado':'Servicio 2 terminado';$('ls').textContent='Fin '+clkT(lastE);$('cd').textContent='—';$('nx').textContent=svc===1?'Cambia a Servicio 2 arriba.':'Buen trabajo.'}
+  if(cur!==-1){document.querySelectorAll('.it').forEach((e,j)=>{e.classList.remove('now');e.classList.toggle('done',n>=sched[j].en)});cur=-1}
+  return}
+ const x=sched[i],left=x.en-n,nx=sched[i+1];
+ live.classList.add('on');live.classList.toggle('warn',left<=60);
+ $('lst').textContent=x.k?'Fuera del servicio':'Al aire';
+ $('lt').textContent=x.t;$('ls').textContent=x.sub;$('cd').textContent=dur(left);
+ $('pb').style.width=Math.min(100,(n-x.st)/x.d*100)+'%';
+ $('nx').textContent=nx?`Sigue ${clkT(nx.st)} · ${nx.t}${nx.sub?' — '+nx.sub:''}`:'Último momento del servicio';
+ const c=(x.cues||[]).map(q=>[x.st+q[0],q[1]]).find(q=>q[0]>n-20);
+ $('cue').textContent=c?(c[0]<=n?'AHORA: ':clkT(c[0])+' · ')+c[1]:'';
+ const pend=[...document.querySelectorAll('#it'+i+' input[data-ik]')].filter(c=>!c.checked);
+ $('pend').textContent=pend.length?`Check pendiente (${pend.length}): ${pend[0].nextElementSibling.textContent}`:'';
+ if(i!==cur){document.querySelectorAll('.it').forEach((e,j)=>{e.classList.toggle('now',j===i);e.classList.toggle('done',j<i)});cur=i}
+}
+let ac=null,on=false,lastI=null,fired=new Set(),wl=null;
+function beep(n,f){if(!ac)return;try{for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.28;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)}}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function flash(){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function alerts(n,i){
+ if(!on){lastI=i;return}
+ if(lastI!==null&&i!==lastI&&i>=0){beep(3,880);buzz([300,120,300,120,300]);flash();fired.add('ch'+i)}
+ lastI=i;
+ if(i<0)return;const x=sched[i],left=x.en-n,k='w'+i+'-'+x.st;
+ if(left<=30&&left>29&&!fired.has(k)){fired.add(k);beep(1,660);buzz(200)}
+ (x.cues||[]).forEach(q=>{const t=x.st+q[0],kk='c'+t;if(n>=t&&n<t+2&&!fired.has(kk)){fired.add(kk);beep(2,990);buzz([150,80,150]);flash()}});
+}
+async function lock(){try{if(navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){wl=null}}
+$('al').onclick=()=>{
+ on=!on;$('al').setAttribute('aria-pressed',on);$('al').textContent=on?'Alertas activadas':'Activar alertas';
+ if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}beep(1,880);buzz(150);lock()}
+};
+document.addEventListener('visibilitychange',()=>{if(on)lock()});
+let arm=false;$('rst').onclick=()=>{if(!arm){arm=true;$('rst').textContent='Toca otra vez para confirmar';setTimeout(()=>{arm=false;$('rst').textContent='Borrar todas las casillas'},4000);return}
+ ls.set('ick',{});ls.set('ck1',{});ls.set('ck2',{});document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);document.querySelectorAll('.cnt').forEach(e=>{const id=e.closest('details').id;e.textContent='0/'+ck[id].length});arm=false;$('rst').textContent='Casillas borradas';cur=-3};
+function setDelay(v){ls.set('off'+svc,v);build()}
+$('dp').onclick=()=>setDelay(ls.get('off'+svc,0)+30);
+$('dm').onclick=()=>setDelay(ls.get('off'+svc,0)-30);
+$('d0').onclick=()=>setDelay(0);
+$('b1').onclick=()=>{manual=true;svc=1;build()};
+$('b2').onclick=()=>{manual=true;svc=2;build()};
+$('live').addEventListener('click',e=>{if(e.target.closest('button'))return;const el=document.querySelector('.it.now');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+for(const id in ck){const box=$(id),st=ls.get(id,{});
+ box.insertAdjacentHTML('beforeend',ck[id].map((t,j)=>`<label><input type="checkbox" data-j="${j}" ${st[j]?'checked':''}><span>${esc(t)}</span></label>`).join(''));
+ const upd=()=>{const s=ls.get(id,{});box.querySelector('.cnt').textContent=ck[id].filter((_,j)=>s[j]).length+'/'+ck[id].length};
+ box.addEventListener('change',e=>{const s=ls.get(id,{});s[e.target.dataset.j]=e.target.checked;ls.set(id,s);upd()});upd()}
+const n0=nowS();svc=n0>=S0[2]-600?2:1;
+build();setInterval(tick,1000);
+}
+</script>
+</body></html>
