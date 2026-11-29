@@ -113,7 +113,7 @@ footer{color:var(--mute);font-size:14px;margin-top:20px}
 <h2>Orden del servicio</h2>
 <div id="list"></div>
 <details class="ck" id="ck2"><summary>Reset entre servicios<span class="cnt"></span></summary></details>
-<footer>Notas de producción sugeridas a partir del plan; ajústalas con tu equipo. La "Transición" de 1:30 que en el plan aparece al final la ubiqué justo después del mensaje como cierre, porque cuenta dentro del total de 70:20. Las casillas, el retraso y tus notas se guardan solo en este teléfono.<br><button id="rst" class="rst">Borrar todas las casillas</button></footer>
+<footer>Notas de producción sugeridas a partir del plan; ajústalas con tu equipo.<br><button id="rst" class="rst">Borrar todas las casillas</button></footer>
 </div>
 <script>
 {
@@ -169,15 +169,16 @@ const items=[
  n:{Tarima:'Vacía. Atril, agua y Biblia de José en su lugar, en oscuro.',Audio:'Audio del video al nivel correcto. Mic de José encendido y en mute.',Pantallas:'Video en full. Primera lámina del mensaje en cola. Monitor de confianza con las notas de José.',Luces:'Blackout total durante el video. Al final, foco en José.'},
  tr:'Último cuadro del video → luz en José → mic abierto. José empieza sin pausa.'},
 {s:'Mensaje',t:'José',sub:'Mensaje',d:2400,
- ojo:'Láminas revisadas antes del servicio: que se vean bien y sin errores ortográficos. Señales a José a los 10 y a los 2 min del final.',
- ck:['Láminas revisadas: se ven bien','Láminas revisadas: sin errores ortográficos','Señal a José: 10 min','Señal a José: 2 min','Teclado listo para la oración'],
- n:{Tarima:'José solo.',Audio:'Mic de José. Teclado sube suave en los últimos 2 min para la oración.',Pantallas:'Láminas al ritmo de José; atento a las citas bíblicas. Si ves un error en vivo, corrígelo en la lámina siguiente, no en la que está al aire.',Luces:'Foco en José, sala media-baja. Bajar un poco en la oración.'},
- cues:[[1800,'Señal a José: quedan 10 min'],[2280,'Señal a José: quedan 2 min · teclado listo']],
- tr:'José termina → pasa directo a la oración y despedida.'},
-{s:'Cierre',t:'Transición de cierre',sub:'Oración final / despedida',d:90,
- ojo:'Recap en cola: entra en cuanto se diga "amén".',
- n:{Tarima:'José o quien despida.',Audio:'Teclado suave. Con el "amén", entra el audio del Recap.',Pantallas:'Gráfico de despedida. Recap en cola.',Luces:'Al terminar, salón sube al 100%.'},
- tr:'Despedida → Recap.'},
+ ojo:'Al final, ANTES de que José empiece a hablar de satisfacción, seguridad, etc.: sube la tecladista para tocar de fondo. Señales a José a los 10 y 2 min del final.',
+ ck:['Láminas revisadas: se ven bien','Láminas revisadas: sin errores ortográficos','Señal a José: 10 min','Tecladista a la orilla','Tecladista sube antes de "satisfacción, seguridad…"','Señal a José: 2 min'],
+ n:{Tarima:'José solo. Al final sube la tecladista a su teclado, discreta, sin distraer.',Audio:'Mic de José. Canal del teclado abierto y bajo cuando sube la tecladista; teclado de fondo suave hasta la reflexión.',Pantallas:'Láminas al ritmo de José; atento a las citas bíblicas. Si ves un error en vivo, corrígelo en la lámina siguiente, no en la que está al aire.',Luces:'Foco en José, sala media-baja. Cuando sube la tecladista, luz suave en el teclado.'},
+ cues:[[1800,'Señal a José: quedan 10 min · tecladista a la orilla'],[2280,'Señal a José: quedan 2 min']],
+ tr:'José termina → 1 minuto de reflexión con el teclado de fondo.'},
+{s:'Reflexión',t:'Reflexión',sub:'1 minuto · teclado de fondo',d:60,
+ ojo:'Recap en cola: entra apenas termine el minuto de reflexión.',
+ ck:['Teclado de fondo','Pantalla con fondo suave','Recap en cola'],
+ n:{Tarima:'José y la tecladista.',Audio:'Teclado suave de fondo. Al terminar, sale el teclado y entra el audio del Recap.',Pantallas:'Fondo suave (o la frase clave del mensaje). Recap en cola.',Luces:'Bajas e íntimas. Con el Recap, el salón sube.'},
+ tr:'Termina la reflexión → Recap.'},
 {s:'Recordemos',t:'Recap',sub:'Video ambiente de cierre',d:300,k:'post',
  n:{Tarima:'Vacía; la gente sale.',Audio:'Audio del Recap a volumen de salida.',Pantallas:'Recap en loop.',Luces:'Salón al 100%, tarima suave.'},
  tr:'Termina el Recap → empieza el reset.',tr2:'Fin del día: apagado y guardado de equipos.'},
